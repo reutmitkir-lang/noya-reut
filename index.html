@@ -2,94 +2,120 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <title>Super Vet Bros - Logic & Mario Edition</title>
+  <title>Super Vet Bros - Ultimate Edition</title>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; font-family: 'Rubik', sans-serif; }
     body {
       margin: 0; padding: 15px;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      background: radial-gradient(circle at top, #1e293b 0%, #090d16 100%);
       color: #ffffff;
       display: flex; flex-direction: column; align-items: center;
       min-height: 100vh;
     }
-    h1 { margin: 0 0 15px 0; font-size: 26px; text-shadow: 0 3px 6px rgba(0,0,0,0.5); }
-
-    .nav-bar { display: flex; gap: 15px; margin-bottom: 15px; }
-    .nav-btn {
-      background: #334155; color: #fff; border: 2px solid #38bdf8;
-      padding: 12px 28px; font-size: 18px; font-weight: bold;
-      border-radius: 12px; cursor: pointer; transition: 0.2s;
+    h1 {
+      margin: 0 0 15px 0; font-size: 28px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      text-shadow: 0 4px 12px rgba(56, 189, 248, 0.2);
     }
-    .nav-btn.active, .nav-btn:hover { background: #38bdf8; color: #0f172a; transform: translateY(-2px); }
 
-    .screen { display: none; flex-direction: column; align-items: center; width: 100%; max-width: 880px; }
+    .nav-bar { display: flex; gap: 15px; margin-bottom: 15px; align-items: center; }
+    .nav-btn {
+      background: #1e293b; color: #fff; border: 2px solid #38bdf8;
+      padding: 12px 26px; font-size: 17px; font-weight: bold;
+      border-radius: 12px; cursor: pointer; transition: all 0.2s;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    .nav-btn.active, .nav-btn:hover {
+      background: #38bdf8; color: #0f172a; transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4);
+    }
+    .sound-btn {
+      background: #334155; color: #facc15; border: 2px solid #facc15;
+      padding: 10px 14px; border-radius: 12px; cursor: pointer; font-size: 16px;
+    }
+
+    .screen { display: none; flex-direction: column; align-items: center; width: 100%; max-width: 900px; }
     .screen.active { display: flex; }
 
     .dashboard {
-      display: flex; gap: 15px; background: rgba(30, 41, 59, 0.95);
-      border: 2px solid rgba(255, 255, 255, 0.15); padding: 12px 20px;
+      display: flex; gap: 15px; background: rgba(15, 23, 42, 0.9);
+      border: 2px solid rgba(56, 189, 248, 0.3); padding: 12px 24px;
       border-radius: 14px; margin-bottom: 12px; font-size: 17px; font-weight: bold;
       width: 100%; justify-content: space-around; flex-wrap: wrap;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
     }
 
-    canvas { border: 4px solid #ffffff; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.6); }
-    #gameCanvas { background-color: #5c94fc; }
+    canvas {
+      border: 4px solid #ffffff; border-radius: 14px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.7);
+    }
+    #gameCanvas { background: linear-gradient(180deg, #3b82f6 0%, #93c5fd 100%); }
 
     /* מסך מרפאה חצוי */
-    .split-container { display: flex; gap: 20px; width: 100%; margin-top: 10px; }
+    .split-container { display: flex; gap: 20px; width: 100%; margin-top: 12px; }
     .split-card {
-      flex: 1; height: 200px; background: #1e293b; border: 3px solid #334155;
-      border-radius: 16px; display: flex; flex-direction: column;
+      flex: 1; height: 190px; background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 2px solid #334155; border-radius: 16px; display: flex; flex-direction: column;
       justify-content: center; align-items: center; cursor: pointer;
       transition: 0.3s; padding: 20px; text-align: center;
     }
-    .split-card:hover { border-color: #38bdf8; transform: translateY(-5px); background: #24334d; }
-    .split-card h2 { font-size: 22px; color: #38bdf8; margin-bottom: 8px; }
+    .split-card:hover {
+      border-color: #38bdf8; transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.25);
+    }
+    .split-card h2 { font-size: 21px; color: #38bdf8; margin-bottom: 8px; }
 
     /* אזור חדר מיון ומשחקי חשיבה */
     .triage-box {
-      background: #0f172a; border: 2px solid #f59e0b; border-radius: 14px;
-      padding: 20px; width: 100%; margin-top: 10px; text-align: center;
+      background: #0f172a; border: 2px solid #f59e0b; border-radius: 16px;
+      padding: 20px; width: 100%; margin-top: 8px; text-align: center;
+      box-shadow: 0 8px 25px rgba(245, 158, 11, 0.15);
     }
     .puzzle-card {
       background: #1e293b; border: 2px solid #38bdf8; border-radius: 12px;
-      padding: 18px; margin: 12px auto; max-width: 650px; text-align: right;
+      padding: 18px; margin: 12px auto; max-width: 680px; text-align: right;
     }
     .logic-rules {
       background: #0f172a; padding: 12px; border-radius: 8px;
       border-right: 4px solid #f59e0b; margin: 10px 0; font-size: 15px; line-height: 1.6;
     }
 
-    /* רכיבי חידות חשיבה */
     .syringe-controls { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 15px 0; }
     .dose-btn {
       background: #0284c7; color: white; border: none; padding: 10px 16px;
-      border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 15px;
+      border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 15px; transition: 0.15s;
     }
-    .dose-btn:hover { background: #0369a1; }
+    .dose-btn:hover { background: #0369a1; transform: scale(1.03); }
     .dose-btn.reset { background: #ef4444; }
 
-    .sequence-slots {
-      display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 15px 0;
-    }
+    .sequence-slots { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 15px 0; }
     .seq-slot {
       background: #0f172a; border: 2px dashed #64748b; padding: 10px 14px;
-      border-radius: 8px; min-width: 120px; text-align: center; font-weight: bold; color: #38bdf8;
+      border-radius: 8px; min-width: 125px; text-align: center; font-weight: bold; color: #38bdf8;
     }
     .seq-step-btn {
       background: #334155; color: white; border: 2px solid #94a3b8;
       padding: 10px 14px; border-radius: 8px; cursor: pointer; font-weight: bold;
     }
     .seq-step-btn:hover:not(:disabled) { border-color: #facc15; background: #475569; }
-    .seq-step-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .seq-step-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
-    .vitals-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 15px 0; text-align: center;
-    }
+    .vitals-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 15px 0; text-align: center; }
     .vital-box { background: #0f172a; padding: 12px; border-radius: 10px; border: 2px solid #475569; }
-    .vital-box.ok { border-color: #10b981; }
+    .vital-box.ok { border-color: #10b981; background: rgba(16, 185, 129, 0.1); }
     .vital-val { font-size: 24px; font-weight: 900; margin: 5px 0; }
+
+    /* רשת התאמה לוגית (חידה 4) */
+    .match-row {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #0f172a; padding: 10px 15px; border-radius: 8px; margin-bottom: 8px;
+    }
+    .match-select {
+      background: #334155; color: white; border: 1px solid #38bdf8;
+      padding: 6px 12px; border-radius: 6px; font-size: 15px; font-weight: bold;
+    }
 
     .submit-puzzle-btn {
       background: #10b981; color: white; border: none; padding: 12px 26px;
@@ -119,7 +145,7 @@
     .buy-btn:disabled { background: #475569; cursor: not-allowed; }
     .controls-hint { margin-top: 10px; color: #cbd5e1; font-size: 14px; }
 
-    /* חלוניות מודאל */
+    /* מודאלים */
     .modal-overlay {
       display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
       background: rgba(0, 0, 0, 0.85); z-index: 1000;
@@ -137,7 +163,6 @@
       font-size: 15px; line-height: 1.5;
     }
 
-    /* פאזל צינורות */
     .circuit-grid {
       display: grid; grid-template-columns: repeat(3, 85px); gap: 8px;
       justify-content: center; margin: 18px auto; direction: ltr;
@@ -158,11 +183,12 @@
 </head>
 <body>
 
-  <h1>👨‍⚕️ Super Vet Bros - הצלת חיות וניהול מרפאה</h1>
+  <h1>👨‍⚕️ Super Vet Bros - Ultimate Edition</h1>
 
   <div class="nav-bar">
     <button class="nav-btn active" id="btn-game-tab" onclick="openGameTab()">🎮 יציאה למשימה (מריו)</button>
     <button class="nav-btn" id="btn-clinic-tab" onclick="openClinicHub()">🏥 ניהול המרפאה</button>
+    <button class="sound-btn" id="btn-sound" onclick="toggleSound()" title="השתק / הפעל צלילים">🔊</button>
   </div>
 
   <!-- מסך 1: משחק מריו -->
@@ -173,8 +199,8 @@
       <div>כסף: $<span id="hud-coins">150</span></div>
       <div>חיות ממתינות לטיפול: <span id="hud-patients">1</span></div>
     </div>
-    <canvas id="gameCanvas" width="800" height="400"></canvas>
-    <p class="controls-hint">מקשים: חצים ⬅️ ➡️ לריצה | רווח / ⬆️ לקפיצה | נגחו בבלוקים (?) לקבלת שיקוי גדילה ומטבעות!</p>
+    <canvas id="gameCanvas" width="820" height="400"></canvas>
+    <p class="controls-hint">מקשים: חצים ⬅️ ➡️ לריצה | רווח / ⬆️ לקפיצה | אספו מטבעות, נגחו בבלוקים (?) והיזהרו מאויבים!</p>
   </div>
 
   <!-- מסך 2: מרכז המרפאה -->
@@ -182,10 +208,9 @@
     <div class="dashboard">
       <div>תקציב: $<span id="clinic-money">150</span></div>
       <div>חשמל: ⚡ <span id="clinic-power">0</span> / <span id="clinic-max-power">2</span></div>
-      <div>מקום פנוי במרפאה: 📦 <span id="clinic-space">0</span> / <span id="clinic-max-space">2</span> עמדות</div>
+      <div>מקום במרפאה: 📦 <span id="clinic-space">0</span> / <span id="clinic-max-space">2</span> עמדות</div>
     </div>
 
-    <!-- אזור משחקי חשיבה לטיפול בחיות -->
     <div class="triage-box">
       <h3>🧠 חדר מיון ואתגרי חשיבה רפואיים</h3>
       <div id="triage-content"></div>
@@ -209,7 +234,7 @@
       <h2>🏡 חוץ המרפאה ותשתיות</h2>
       <button class="back-btn" onclick="openClinicHub()">🔙 חזור למרכז המרפאה</button>
     </div>
-    <canvas id="outsideCanvas" width="800" height="230"></canvas>
+    <canvas id="outsideCanvas" width="820" height="230"></canvas>
     <div class="shop-grid">
       <div class="shop-item">
         <h4>⚡ גנרטור חשמל משודרג</h4>
@@ -232,7 +257,7 @@
       <h2>🔬 פנים המרפאה (מקסימום 2 עמדות פעילות במקביל!)</h2>
       <button class="back-btn" onclick="openClinicHub()">🔙 חזור למרכז המרפאה</button>
     </div>
-    <canvas id="insideCanvas" width="800" height="230"></canvas>
+    <canvas id="insideCanvas" width="820" height="230"></canvas>
     <div class="shop-grid">
       <div class="shop-item">
         <h4>🛏️ מיטת טיפול נמרץ <span class="badge power-badge">1 ⚡</span> <span class="badge space-badge">1 עמדה</span></h4>
@@ -255,7 +280,7 @@
     </div>
   </div>
 
-  <!-- מודאל 1: הודעות שלב מריו (במקום alert שתוקע מקשים!) -->
+  <!-- מודאל 1: הודעות שלב -->
   <div class="modal-overlay" id="stage-modal">
     <div class="modal-box">
       <h2 id="stage-modal-title">הודעה</h2>
@@ -282,7 +307,7 @@
   <div class="modal-overlay" id="catch-modal">
     <div class="modal-box">
       <h3>🏀 אתגר הציוד הרפואי: תפסו 11 כדורים!</h3>
-      <p>הזיזו את הסל ימינה ושמאלה (עם החצים או העכבר). 3 כדורים על הרצפה = פסילה!</p>
+      <p>תפסו כדורי זהב (+1), היזהרו מפצצות אדומות (-1). 3 כדורים על הרצפה = פסילה!</p>
       <div style="display: flex; justify-content: space-around; font-weight: bold; font-size: 18px; margin-top: 8px;">
         <span style="color: #10b981;">נתפסו: <span id="catch-score">0</span> / 11</span>
         <span style="color: #ef4444;">נפלו: <span id="catch-misses">0</span> / 3</span>
@@ -306,7 +331,40 @@
   </div>
 
   <script>
-    // --- 14 עובדות הטריוויה שלכן ---
+    // --- מנוע סאונד מובנה (Web Audio API - ללא צורך בקבצים חיצוניים!) ---
+    let soundEnabled = true;
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('btn-sound').innerText = soundEnabled ? '🔊' : '🔇';
+    }
+
+    function playTone(freq, type, duration, vol = 0.1) {
+      if (!soundEnabled) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    const sfx = {
+      jump: () => { playTone(300, 'square', 0.12); setTimeout(() => playTone(450, 'square', 0.15), 50); },
+      coin: () => { playTone(987, 'sine', 0.08); setTimeout(() => playTone(1318, 'sine', 0.2), 70); },
+      stomp: () => { playTone(150, 'sawtooth', 0.15); },
+      powerup: () => { [400, 500, 600, 800].forEach((f, i) => setTimeout(() => playTone(f, 'triangle', 0.12), i * 60)); },
+      die: () => { [350, 300, 250, 180].forEach((f, i) => setTimeout(() => playTone(f, 'sawtooth', 0.18), i * 100)); },
+      win: () => { [523, 659, 783, 1046].forEach((f, i) => setTimeout(() => playTone(f, 'triangle', 0.2), i * 110)); }
+    };
+
+    // --- 14 עובדות טריוויה ---
     const vetTriviaFacts = [
       "🐱 לחתולים יש טפרים נשלפים בכפות הקדמיות, אבל לא בכל החתולים גם בכפות האחוריות.",
       "🐴 לסוסים יש שרירי רגליים גדולים, אבל מעט מאוד שרירים בחלק התחתון של הרגל.",
@@ -330,11 +388,11 @@
       return fact;
     }
 
-    // --- ניהול מקשים נקי (מונע ריצה אוטומטית!) ---
+    // --- ניהול מקשים ---
     let keys = {};
     function resetKeys() {
       keys = {};
-      player.vx = 0;
+      if (typeof player !== 'undefined') player.vx = 0;
     }
     window.addEventListener('keydown', e => { keys[e.code] = true; });
     window.addEventListener('keyup', e => { keys[e.code] = false; });
@@ -355,22 +413,20 @@
       return (upgrades.bed ? 1 : 0) + (upgrades.xray ? 1 : 0) + (upgrades.lab ? 1 : 0);
     }
 
-    // --- 3 סוגי משחקי חשיבה לוגיים אמיתיים לחדר המיון ---
+    // --- 4 סוגי משחקי חשיבה לוגיים לחדר המיון ---
     const logicPuzzlesPool = [
-      // סוג 1: חידת חישוב מינון מדויק (חשבון ולוגיקה)
       {
         type: "dosage",
-        title: "🧪 אתגר חשיבה 1: חישוב מינון תרופה מדויק",
+        title: "🧪 אתגר חשיבה: חישוב מינון תרופה מדויק",
         story: "🐕 כלב במשקל <strong>14 ק״ג</strong> הגיע עם זיהום. הוראות הרופא: יש לתת <strong>2.5 מ״ל תרופה לכל ק״ג</strong> משקל גוף.",
         rule: "הרכיבו את המנה המדויקת (לא טיפה יותר ולא טיפה פחות!) באמצעות המזרקים שעל השולחן.",
         targetMl: 35,
-        syringes: [10, 4, 3], // 10+10+10+4+4-3 או 10+10+4+4+4+3
+        syringes: [10, 4, 3],
         reward: 200
       },
-      // סוג 2: חידת סדר פעולות לוגי (הסקה לוגית)
       {
         type: "sequence",
-        title: "📋 אתגר חשיבה 2: סדר פעולות חירום",
+        title: "📋 אתגר חשיבה: סדר פעולות חירום",
         story: "🐱 חתול הגיע לאחר שנשרט ברגלו. עליכם לבצע 4 פעולות טיפוליות בסדר הלוגי הנכון:",
         rulesList: [
           "1. אסור לחבוש את הפצע לפני שחיטאתם אותו.",
@@ -381,10 +437,9 @@
         correctOrder: ["הרדמה מקומית", "חיטוי הפצע", "חבישת הפצע", "מתן אנטיביוטיקה"],
         reward: 220
       },
-      // סוג 3: חידת איזון מדדים (מערכת משוואות/השפעות)
       {
         type: "vitals",
-        title: "💓 אתגר חשיבה 3: ייצוב מדדי חירום",
+        title: "💓 אתגר חשיבה: ייצוב מדדי חירום",
         story: "🐰 ארנב הגיע במצב של לחץ וחום. עליכם להביא את כל 3 המדדים ליעד המדויק במקביל:",
         initial: { temp: 41, pulse: 150, bp: 80 },
         target:  { temp: 38, pulse: 120, bp: 100 },
@@ -395,15 +450,19 @@
         ],
         reward: 240
       },
-      // חידת חישוב נוספת לרמות הבאות
       {
-        type: "dosage",
-        title: "🧪 אתגר חשיבה 4: הרכבת תמיסה מדויקת",
-        story: "🐕 גור כלבים במשקל <strong>9 ק״ג</strong> זקוק ל-<strong>3 מ״ל</strong> נוזל אלקטרוליטים לכל ק״ג.",
-        rule: "הגיעו לכמות המדויקת בעזרת כלי המדידה הזמינים (מותר גם לרוקן עם המזרק המפחית).",
-        targetMl: 27,
-        syringes: [8, 5, -2],
-        reward: 210
+        type: "deduction",
+        title: "🕵️ אתגר חשיבה: הצלבת רמזים (אבחון 3 מטופלים)",
+        story: "הגיעו 3 מטופלים יחד לחדר המיון: <strong>רקס (כלב)</strong>, <strong>מיצי (חתולה)</strong> ו<strong>באני (ארנב)</strong>. התאימו לכל אחד את הטיפול לפי הרמזים:",
+        clues: [
+          "1. מיצי לא סובלת משיניים ארוכות, וגם לא זקוקה לגבס.",
+          "2. רקס הגיע עם צליעה ברגל ימין.",
+          "3. הארנב זקוק לשיוף שיניים."
+        ],
+        animals: ["רקס (כלב)", "מיצי (חתולה)", "באני (ארנב)"],
+        treatments: ["חבישת גבס", "טיפות עיניים", "שיוף שיניים"],
+        solution: { "רקס (כלב)": "חבישת גבס", "מיצי (חתולה)": "טיפות עיניים", "באני (ארנב)": "שיוף שיניים" },
+        reward: 260
       }
     ];
 
@@ -414,7 +473,6 @@
       const template = logicPuzzlesPool[Math.floor(Math.random() * logicPuzzlesPool.length)];
       waitingPatients.push(JSON.parse(JSON.stringify(template)));
     }
-    // התחלה עם מטופל ראשון מיד
     enqueueNewPatient();
 
     // --- ניווט ---
@@ -476,7 +534,7 @@
       }
     }
 
-    // --- רינדור והפעלת משחקי החשיבה בחדר המיון ---
+    // --- רינדור משחקי החשיבה ---
     function renderLogicPuzzle() {
       const container = document.getElementById('triage-content');
       container.innerHTML = '';
@@ -488,10 +546,8 @@
 
       const p = waitingPatients[0];
 
-      // 1. חידת מינון תרופה
       if (p.type === "dosage") {
         if (currentPuzzleState.currentMl === undefined) currentPuzzleState = { currentMl: 0 };
-
         let btnsHtml = p.syringes.map(val => {
           let label = val > 0 ? `+${val} מ״ל` : `${val} מ״ל`;
           return `<button class="dose-btn" onclick="adjustDosage(${val})">💉 ${label}</button>`;
@@ -514,18 +570,10 @@
             </div>
           </div>
         `;
-      }
-
-      // 2. חידת סדר פעולות לוגי
-      else if (p.type === "sequence") {
+      } else if (p.type === "sequence") {
         if (!currentPuzzleState.selectedOrder) currentPuzzleState = { selectedOrder: [] };
-
         let rulesHtml = p.rulesList.map(r => `<div>${r}</div>`).join('');
-        let slotsHtml = [0, 1, 2, 3].map(i => {
-          let val = currentPuzzleState.selectedOrder[i] || `שלב ${i + 1}`;
-          return `<div class="seq-slot">${val}</div>`;
-        }).join('');
-
+        let slotsHtml = [0, 1, 2, 3].map(i => `<div class="seq-slot">${currentPuzzleState.selectedOrder[i] || `שלב ${i + 1}`}</div>`).join('');
         let stepsHtml = p.steps.map(step => {
           let used = currentPuzzleState.selectedOrder.includes(step);
           return `<button class="seq-step-btn" ${used ? 'disabled' : ''} onclick="pickSequenceStep('${step}')">${step}</button>`;
@@ -544,14 +592,8 @@
             </div>
           </div>
         `;
-      }
-
-      // 3. חידת איזון מדדים
-      else if (p.type === "vitals") {
-        if (currentPuzzleState.temp === undefined) {
-          currentPuzzleState = { ...p.initial };
-        }
-
+      } else if (p.type === "vitals") {
+        if (currentPuzzleState.temp === undefined) currentPuzzleState = { ...p.initial };
         let toolsHtml = p.tools.map((t, idx) => `
           <button class="dose-btn" onclick="applyVitalTool(${idx})">
             ${t.name}<br>
@@ -589,63 +631,68 @@
             </div>
           </div>
         `;
+      } else if (p.type === "deduction") {
+        let cluesHtml = p.clues.map(c => `<div>${c}</div>`).join('');
+        let rowsHtml = p.animals.map((animal, idx) => {
+          let optionsHtml = p.treatments.map(t => `<option value="${t}">${t}</option>`).join('');
+          return `
+            <div class="match-row">
+              <strong>${animal}</strong>
+              <select class="match-select" id="deduction-sel-${idx}">${optionsHtml}</select>
+            </div>
+          `;
+        }).join('');
+
+        container.innerHTML = `
+          <div class="puzzle-card">
+            <h4 style="color:#38bdf8; margin-top:0;">${p.title} (מטופל 1 מתוך ${waitingPatients.length})</h4>
+            <p>${p.story}</p>
+            <div class="logic-rules">${cluesHtml}</div>
+            <div style="margin: 15px 0;">${rowsHtml}</div>
+            <div style="text-align:center;">
+              <button class="submit-puzzle-btn" onclick="checkDeductionSolution()">הגש אבחון משולב ✔️</button>
+            </div>
+          </div>
+        `;
       }
     }
 
-    // פעולות חידה 1 (מינון)
-    function adjustDosage(val) {
-      currentPuzzleState.currentMl = Math.max(0, currentPuzzleState.currentMl + val);
-      renderLogicPuzzle();
-    }
-    function resetDosage() {
-      currentPuzzleState.currentMl = 0;
-      renderLogicPuzzle();
-    }
+    function adjustDosage(val) { currentPuzzleState.currentMl = Math.max(0, currentPuzzleState.currentMl + val); renderLogicPuzzle(); }
+    function resetDosage() { currentPuzzleState.currentMl = 0; renderLogicPuzzle(); }
     function checkDosageSolution() {
       const p = waitingPatients[0];
       finishLogicPuzzle(currentPuzzleState.currentMl === p.targetMl, p.reward, `המינון הנדרש היה ${p.targetMl} מ״ל.`);
     }
 
-    // פעולות חידה 2 (סדר פעולות)
-    function pickSequenceStep(step) {
-      if (currentPuzzleState.selectedOrder.length < 4) {
-        currentPuzzleState.selectedOrder.push(step);
-        renderLogicPuzzle();
-      }
-    }
-    function resetSequence() {
-      currentPuzzleState.selectedOrder = [];
-      renderLogicPuzzle();
-    }
+    function pickSequenceStep(step) { if (currentPuzzleState.selectedOrder.length < 4) { currentPuzzleState.selectedOrder.push(step); renderLogicPuzzle(); } }
+    function resetSequence() { currentPuzzleState.selectedOrder = []; renderLogicPuzzle(); }
     function checkSequenceSolution() {
       const p = waitingPatients[0];
-      if (currentPuzzleState.selectedOrder.length < 4) {
-        alert("יש לבחור את כל 4 השלבים לפני ההגשה!"); return;
-      }
+      if (currentPuzzleState.selectedOrder.length < 4) { alert("יש לבחור את כל 4 השלבים!"); return; }
       const isCorrect = p.correctOrder.every((val, idx) => val === currentPuzzleState.selectedOrder[idx]);
-      finishLogicPuzzle(isCorrect, p.reward, "אחד השלבים הפר את הכללים הרפואיים. נסו שוב!");
+      finishLogicPuzzle(isCorrect, p.reward, "סדר הפעולות מפר את הכללים הרפואיים!");
     }
 
-    // פעולות חידה 3 (מדדים)
     function applyVitalTool(idx) {
       const tool = waitingPatients[0].tools[idx];
-      currentPuzzleState.temp += tool.dTemp;
-      currentPuzzleState.pulse += tool.dPulse;
-      currentPuzzleState.bp += tool.dBp;
+      currentPuzzleState.temp += tool.dTemp; currentPuzzleState.pulse += tool.dPulse; currentPuzzleState.bp += tool.dBp;
       renderLogicPuzzle();
     }
-    function resetVitals() {
-      currentPuzzleState = { ...waitingPatients[0].initial };
-      renderLogicPuzzle();
-    }
+    function resetVitals() { currentPuzzleState = { ...waitingPatients[0].initial }; renderLogicPuzzle(); }
     function checkVitalsSolution() {
       const p = waitingPatients[0];
-      const isCorrect = (
-        currentPuzzleState.temp === p.target.temp &&
-        currentPuzzleState.pulse === p.target.pulse &&
-        currentPuzzleState.bp === p.target.bp
-      );
-      finishLogicPuzzle(isCorrect, p.reward, "המדדים עדיין לא תואמים בדיוק ליעד!");
+      const isCorrect = (currentPuzzleState.temp === p.target.temp && currentPuzzleState.pulse === p.target.pulse && currentPuzzleState.bp === p.target.bp);
+      finishLogicPuzzle(isCorrect, p.reward, "המדדים עדיין לא תואמים ליעד!");
+    }
+
+    function checkDeductionSolution() {
+      const p = waitingPatients[0];
+      let allMatch = true;
+      p.animals.forEach((animal, idx) => {
+        const chosen = document.getElementById(`deduction-sel-${idx}`).value;
+        if (p.solution[animal] !== chosen) allMatch = false;
+      });
+      finishLogicPuzzle(allMatch, p.reward, "אחת ההתאמות בין החיה לטיפול שגויה. קראו שוב את הרמזים!");
     }
 
     function finishLogicPuzzle(isSuccess, reward, failHint) {
@@ -654,6 +701,7 @@
       const factEl = document.getElementById('trivia-fact-text');
 
       if (isSuccess) {
+        sfx.win();
         let bonus = (upgrades.bed ? 50 : 0) + (upgrades.xray ? 90 : 0) + (upgrades.lab ? 120 : 0);
         let total = reward + bonus;
         coins += total;
@@ -664,6 +712,7 @@
         titleEl.style.color = "#10b981";
         resultEl.innerText = `הרווחת $${total} (כולל בונוס ציוד המרפאה)!`;
       } else {
+        sfx.die();
         let penalty = upgrades.lab ? 15 : 30;
         coins = Math.max(0, coins - penalty);
         titleEl.innerText = "❌ לא מדויק הפעם...";
@@ -673,10 +722,7 @@
 
       factEl.innerText = getNextTrivia();
       document.getElementById('trivia-modal').classList.add('active');
-
-      updateHUD();
-      updateClinicDashboard();
-      renderLogicPuzzle();
+      updateHUD(); updateClinicDashboard(); renderLogicPuzzle();
     }
 
     // --- פאזל צינורות + כפתור הגש ---
@@ -684,9 +730,7 @@
     let puzzleTiles = [];
 
     function startCircuitPuzzle(type, cost) {
-      if (coins < cost) {
-        alert("אין מספיק כסף! טפלו בחיות או צאו למשימות."); return;
-      }
+      if (coins < cost) { alert("אין מספיק כסף!"); return; }
       pendingCircuitUpgrade = { type, cost };
       document.getElementById('circuit-feedback').innerText = '';
 
@@ -713,6 +757,7 @@
         const div = document.createElement('div');
         div.className = 'pipe-tile';
         div.onclick = () => {
+          playTone(500, 'sine', 0.05);
           tile.rot = (tile.rot + 1) % 4;
           document.getElementById('circuit-feedback').innerText = '';
           renderPuzzleGrid();
@@ -732,50 +777,24 @@
 
     function submitCircuitPuzzle() {
       function getOpenings(tile) {
-        if (tile.shape === 'straight') {
-          return (tile.rot % 2 === 0) ? [false, true, false, true] : [true, false, true, false];
-        } else {
-          const dirs = [
-            [false, true, true, false],
-            [false, false, true, true],
-            [true, false, false, true],
-            [true, true, false, false]
-          ];
-          return dirs[tile.rot];
-        }
+        if (tile.shape === 'straight') return (tile.rot % 2 === 0) ? [false, true, false, true] : [true, false, true, false];
+        const dirs = [ [false, true, true, false], [false, false, true, true], [true, false, false, true], [true, true, false, false] ];
+        return dirs[tile.rot];
       }
 
-      let visited = new Set([0]);
-      let queue = [0];
-      let reachedEnd = false;
-
+      let visited = new Set([0]), queue = [0], reachedEnd = false;
       while (queue.length > 0) {
         let curr = queue.shift();
         if (curr === 8) { reachedEnd = true; break; }
-
-        let r = Math.floor(curr / 3);
-        let c = curr % 3;
-        let open = getOpenings(puzzleTiles[curr]);
-
-        if (open[0] && r > 0) {
-          let next = (r - 1) * 3 + c;
-          if (!visited.has(next) && getOpenings(puzzleTiles[next])[2]) { visited.add(next); queue.push(next); }
-        }
-        if (open[1] && c < 2) {
-          let next = r * 3 + (c + 1);
-          if (!visited.has(next) && getOpenings(puzzleTiles[next])[3]) { visited.add(next); queue.push(next); }
-        }
-        if (open[2] && r < 2) {
-          let next = (r + 1) * 3 + c;
-          if (!visited.has(next) && getOpenings(puzzleTiles[next])[0]) { visited.add(next); queue.push(next); }
-        }
-        if (open[3] && c > 0) {
-          let next = r * 3 + (c - 1);
-          if (!visited.has(next) && getOpenings(puzzleTiles[next])[1]) { visited.add(next); queue.push(next); }
-        }
+        let r = Math.floor(curr / 3), c = curr % 3, open = getOpenings(puzzleTiles[curr]);
+        if (open[0] && r > 0) { let n = (r - 1) * 3 + c; if (!visited.has(n) && getOpenings(puzzleTiles[n])[2]) { visited.add(n); queue.push(n); } }
+        if (open[1] && c < 2) { let n = r * 3 + (c + 1); if (!visited.has(n) && getOpenings(puzzleTiles[n])[3]) { visited.add(n); queue.push(n); } }
+        if (open[2] && r < 2) { let n = (r + 1) * 3 + c; if (!visited.has(n) && getOpenings(puzzleTiles[n])[0]) { visited.add(n); queue.push(n); } }
+        if (open[3] && c > 0) { let n = r * 3 + (c - 1); if (!visited.has(n) && getOpenings(puzzleTiles[n])[1]) { visited.add(n); queue.push(n); } }
       }
 
       if (reachedEnd && pendingCircuitUpgrade) {
+        sfx.win();
         closeModal('circuit-modal');
         coins -= pendingCircuitUpgrade.cost;
         if (pendingCircuitUpgrade.type === 'generator') {
@@ -790,31 +809,24 @@
         pendingCircuitUpgrade = null;
         updateHUD(); updateClinicDashboard(); drawOutsideCanvas();
       } else {
+        sfx.die();
         document.getElementById('circuit-feedback').innerText = "❌ המעגל עדיין לא מחובר! ודאו שיש קו רציף מהסוללה ליעד.";
       }
     }
 
-    // --- משחק תפיסת 11 כדורים ---
-    let catchAnimId = null;
-    let pendingCatchUpgrade = null;
-    let catchScore = 0;
-    let catchMisses = 0;
-    let basketX = 170;
-    const basketW = 80;
-    let fallingBalls = [];
-    let ballSpawnTimer = 0;
+    // --- משחק תפיסת 11 כדורים (עם פצצות!) ---
+    let catchAnimId = null, pendingCatchUpgrade = null, catchScore = 0, catchMisses = 0;
+    let basketX = 170; const basketW = 80;
+    let fallingBalls = [], ballSpawnTimer = 0;
 
     function toggleClinicEquipment(type, cost, powerReq) {
       if (upgrades[type]) {
         let refund = Math.floor(cost / 2);
-        coins += refund;
-        usedPower -= powerReq;
-        upgrades[type] = false;
+        coins += refund; usedPower -= powerReq; upgrades[type] = false;
         alert(`המכשיר פורק ונמכר תמורת $${refund}. פינית מקום וחשמל!`);
         updateHUD(); updateClinicDashboard(); updateEquipmentButtons(); drawInsideCanvas();
         return;
       }
-
       if (coins < cost) { alert("אין מספיק כסף!"); return; }
       if (usedPower + powerReq > maxPower) { alert(`אין מספיק חשמל! דרוש ${powerReq} ⚡. שדרגו קודם את הגנרטור.`); return; }
       if (getUsedSpace() + 1 > maxSpace) { alert(`אין מקום פנוי במרפאה! (מקסימום ${maxSpace} עמדות). פרקו קודם מכשיר קיים.`); return; }
@@ -837,7 +849,6 @@
         if (basketX < 0) basketX = 0;
         if (basketX > cCanvas.width - basketW) basketX = cCanvas.width - basketW;
       };
-
       catchLoop();
     }
 
@@ -853,19 +864,22 @@
       const cCtx = cCanvas.getContext('2d');
       cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
 
-      if (keys['ArrowRight'] || keys['KeyD']) basketX += 6;
-      if (keys['ArrowLeft'] || keys['KeyA']) basketX -= 6;
+      if (keys['ArrowRight'] || keys['KeyD']) basketX += 6.5;
+      if (keys['ArrowLeft'] || keys['KeyA']) basketX -= 6.5;
       if (basketX < 0) basketX = 0;
       if (basketX > cCanvas.width - basketW) basketX = cCanvas.width - basketW;
 
       ballSpawnTimer++;
-      if (ballSpawnTimer > 42) {
+      if (ballSpawnTimer > 38) {
         ballSpawnTimer = 0;
-        fallingBalls.push({ x: 20 + Math.random() * (cCanvas.width - 40), y: -15, r: 13, vy: 3.2 + Math.random() * 1.4 });
+        let isBomb = Math.random() < 0.25; // 25% סיכוי לפצצה!
+        fallingBalls.push({
+          x: 20 + Math.random() * (cCanvas.width - 40), y: -15,
+          r: 13, vy: 3.3 + Math.random() * 1.5, isBomb
+        });
       }
 
-      cCtx.fillStyle = '#38bdf8';
-      cCtx.fillRect(basketX, 265, basketW, 20);
+      cCtx.fillStyle = '#38bdf8'; cCtx.fillRect(basketX, 265, basketW, 20);
       cCtx.strokeStyle = '#ffffff'; cCtx.lineWidth = 2; cCtx.strokeRect(basketX, 265, basketW, 20);
       cCtx.fillStyle = '#0f172a'; cCtx.font = 'bold 12px Rubik'; cCtx.fillText('סל ציוד', basketX + 20, 279);
 
@@ -873,16 +887,26 @@
         let b = fallingBalls[i];
         b.y += b.vy;
 
-        cCtx.fillStyle = '#facc15';
+        cCtx.fillStyle = b.isBomb ? '#ef4444' : '#facc15';
         cCtx.beginPath(); cCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2); cCtx.fill();
         cCtx.strokeStyle = '#000'; cCtx.stroke();
+        if (b.isBomb) {
+          cCtx.fillStyle = '#fff'; cCtx.font = 'bold 12px Rubik'; cCtx.fillText('💣', b.x - 8, b.y + 4);
+        }
 
         if (b.y + b.r >= 265 && b.y - b.r <= 285 && b.x >= basketX && b.x <= basketX + basketW) {
           fallingBalls.splice(i, 1);
-          catchScore++;
+          if (b.isBomb) {
+            sfx.die();
+            catchScore = Math.max(0, catchScore - 1);
+          } else {
+            sfx.coin();
+            catchScore++;
+          }
           document.getElementById('catch-score').innerText = catchScore;
 
           if (catchScore >= 11) {
+            sfx.win();
             stopCatchGame();
             coins -= pendingCatchUpgrade.cost;
             usedPower += pendingCatchUpgrade.powerReq;
@@ -896,13 +920,15 @@
 
         if (b.y + b.r >= cCanvas.height) {
           fallingBalls.splice(i, 1);
-          catchMisses++;
-          document.getElementById('catch-misses').innerText = catchMisses;
-
-          if (catchMisses >= 3) {
-            stopCatchGame();
-            alert("פסילה! ❌ 3 כדורים נפלו לרצפה. נסו שוב!");
-            return;
+          if (!b.isBomb) {
+            catchMisses++;
+            document.getElementById('catch-misses').innerText = catchMisses;
+            if (catchMisses >= 3) {
+              sfx.die();
+              stopCatchGame();
+              alert("פסילה! ❌ 3 כדורי זהב נפלו לרצפה. נסו שוב!");
+              return;
+            }
           }
         }
       }
@@ -919,13 +945,8 @@
       items.forEach(item => {
         const btn = document.getElementById(item.id);
         if (!btn) return;
-        if (upgrades[item.key]) {
-          btn.innerText = item.sellText;
-          btn.classList.add('sell-mode');
-        } else {
-          btn.innerText = item.installText;
-          btn.classList.remove('sell-mode');
-        }
+        if (upgrades[item.key]) { btn.innerText = item.sellText; btn.classList.add('sell-mode'); }
+        else { btn.innerText = item.installText; btn.classList.remove('sell-mode'); }
       });
     }
 
@@ -937,35 +958,57 @@
       document.getElementById('clinic-max-space').innerText = maxSpace;
     }
 
-    // --- מנוע משחק מריו (ללא באג הריצה האוטומטית) ---
+    // --- מנוע משחק מריו המשופר (אפקטים, מטבעות מרחפים, פלטפורמות נעות ואנימציית הליכה) ---
     const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
 
     const player = {
       x: 60, y: 250, w: 30, h: 42,
       vx: 0, vy: 0, speed: 5.2, jumpPower: -13.2,
-      isGrounded: false, facing: 'right', isBig: false
+      isGrounded: false, facing: 'right', isBig: false,
+      walkFrame: 0
     };
 
     let cameraX = 0;
-    let levelWidth = 3200;
-    let platforms = [], blocks = [], pipes = [], enemies = [], powerups = [];
-    let flagPole = { x: 3000, y: 130, h: 220 };
-    let petPos = { x: 3080, y: 305 };
+    let levelWidth = 3400;
+    let platforms = [], movingPlatforms = [], blocks = [], pipes = [], enemies = [], powerups = [], floatingCoins = [], particles = [];
+    let flagPole = { x: 3200, y: 130, h: 220 };
+    let petPos = { x: 3280, y: 305 };
+
+    function spawnParticles(x, y, color, count = 8) {
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x, y,
+          vx: (Math.random() - 0.5) * 6,
+          vy: (Math.random() - 1) * 5,
+          life: 25,
+          color
+        });
+      }
+    }
 
     function buildMarioLevel(lvl) {
-      resetKeys(); // איפוס מוחלט של המקשים בתחילת כל שלב!
-      levelWidth = 3000 + (lvl - 1) * 400;
-      platforms = []; blocks = []; pipes = []; enemies = []; powerups = [];
+      resetKeys();
+      levelWidth = 3200 + (lvl - 1) * 400;
+      platforms = []; movingPlatforms = []; blocks = []; pipes = []; enemies = []; powerups = []; floatingCoins = []; particles = [];
 
       let xCursor = 0;
-      while (xCursor < levelWidth - 500) {
+      while (xCursor < levelWidth - 550) {
         let chunkW = 650 + Math.random() * 250;
         platforms.push({ x: xCursor, y: 350, w: chunkW, h: 50 });
-        xCursor += chunkW + 95;
+
+        // הוספת פלטפורמה נעה מעל חלק מהבורות
+        if (Math.random() > 0.4) {
+          movingPlatforms.push({
+            x: xCursor + chunkW + 15, y: 270, w: 75, h: 16,
+            minX: xCursor + chunkW + 5, maxX: xCursor + chunkW + 75, vx: 1.2
+          });
+        }
+        xCursor += chunkW + 135;
       }
       platforms.push({ x: xCursor, y: 350, w: levelWidth - xCursor, h: 50 });
 
+      // קוביות פתיחה
       blocks.push({ x: 260, y: 220, w: 34, h: 34, type: 'question', content: 'coin', hit: false });
       blocks.push({ x: 380, y: 220, w: 34, h: 34, type: 'brick', hit: false });
       blocks.push({ x: 414, y: 220, w: 34, h: 34, type: 'question', content: 'mushroom', hit: false });
@@ -973,8 +1016,16 @@
       blocks.push({ x: 482, y: 220, w: 34, h: 34, type: 'question', content: 'coin', hit: false });
       blocks.push({ x: 448, y: 105, w: 34, h: 34, type: 'question', content: 'coin', hit: false });
 
-      for (let x = 650; x < levelWidth - 650; x += 320) {
-        let pipeH = 45 + (lvl % 3) * 15 + Math.random() * 20;
+      // מטבעות מרחפים באוויר
+      for (let cx = 560; cx < levelWidth - 600; cx += 420) {
+        for (let c = 0; c < 3; c++) {
+          floatingCoins.push({ x: cx + c * 32, y: 180, r: 10, collected: false });
+        }
+      }
+
+      // צינורות, בלוקים ואויבים
+      for (let x = 680; x < levelWidth - 650; x += 340) {
+        let pipeH = 45 + (lvl % 3) * 15 + Math.random() * 15;
         pipes.push({ x: x, y: 350 - pipeH, w: 54, h: pipeH });
 
         if (Math.random() > 0.35) {
@@ -1004,18 +1055,33 @@
     function updateGame() {
       if (!isGameRunning) return;
 
-      if (keys['ArrowRight'] || keys['KeyD']) { player.vx = player.speed; player.facing = 'right'; }
-      else if (keys['ArrowLeft'] || keys['KeyA']) { player.vx = -player.speed; player.facing = 'left'; }
-      else { player.vx = 0; }
+      if (keys['ArrowRight'] || keys['KeyD']) {
+        player.vx = player.speed; player.facing = 'right';
+        player.walkFrame += 0.25;
+      } else if (keys['ArrowLeft'] || keys['KeyA']) {
+        player.vx = -player.speed; player.facing = 'left';
+        player.walkFrame += 0.25;
+      } else {
+        player.vx = 0;
+        player.walkFrame = 0;
+      }
 
       if ((keys['Space'] || keys['ArrowUp'] || keys['KeyW']) && player.isGrounded) {
         player.vy = player.jumpPower;
         player.isGrounded = false;
+        sfx.jump();
+        spawnParticles(player.x + 15, player.y + player.h, '#ffffff', 5);
       }
 
       player.vy += 0.62;
       player.x += player.vx;
       if (player.x < 0) player.x = 0;
+
+      // עדכון פלטפורמות נעות
+      for (let mp of movingPlatforms) {
+        mp.x += mp.vx;
+        if (mp.x <= mp.minX || mp.x >= mp.maxX) mp.vx *= -1;
+      }
 
       let allSolids = [...pipes, ...blocks];
       for (let s of allSolids) {
@@ -1035,6 +1101,13 @@
           player.y = p.y - player.h; player.vy = 0; player.isGrounded = true;
         }
       }
+      for (let mp of movingPlatforms) {
+        if (player.x < mp.x + mp.w && player.x + player.w > mp.x &&
+            player.y + player.h >= mp.y && player.y + player.h <= mp.y + 16 && player.vy >= 0) {
+          player.y = mp.y - player.h; player.vy = 0; player.isGrounded = true;
+          player.x += mp.vx; // השחקן נע יחד עם הפלטפורמה!
+        }
+      }
       for (let pipe of pipes) {
         if (player.x < pipe.x + pipe.w && player.x + player.w > pipe.x &&
             player.y + player.h >= pipe.y && player.y + player.h <= pipe.y + 18 && player.vy >= 0) {
@@ -1048,15 +1121,30 @@
             player.y = b.y + b.h; player.vy = 2;
             if (!b.hit) {
               b.hit = true;
+              spawnParticles(b.x + 17, b.y, '#facc15', 10);
               if (b.content === 'mushroom') {
+                sfx.powerup();
                 powerups.push({ x: b.x, y: b.y - 30, w: 28, h: 28, vx: 1.5, vy: -3, active: true });
               } else {
+                sfx.coin();
                 coins += 25; updateHUD();
               }
             }
           } else if (player.vy >= 0 && player.y + player.h - player.vy <= b.y + 10) {
             player.y = b.y - player.h; player.vy = 0; player.isGrounded = true;
           }
+        }
+      }
+
+      // איסוף מטבעות מרחפים
+      for (let fc of floatingCoins) {
+        if (fc.collected) continue;
+        if (Math.hypot((player.x + 15) - fc.x, (player.y + 20) - fc.y) < 28) {
+          fc.collected = true;
+          sfx.coin();
+          coins += 15;
+          spawnParticles(fc.x, fc.y, '#facc15', 6);
+          updateHUD();
         }
       }
 
@@ -1070,9 +1158,17 @@
         }
         if (player.x < p.x + p.w && player.x + player.w > p.x && player.y < p.y + p.h && player.y + player.h > p.y) {
           p.active = false;
+          sfx.powerup();
           if (!player.isBig) { player.isBig = true; player.y -= 16; player.h = 58; }
           coins += 50; updateHUD();
         }
+      }
+
+      // עדכון חלקיקים
+      for (let i = particles.length - 1; i >= 0; i--) {
+        let pt = particles[i];
+        pt.x += pt.vx; pt.y += pt.vy; pt.vy += 0.2; pt.life--;
+        if (pt.life <= 0) particles.splice(i, 1);
       }
 
       if (player.y > canvas.height + 50) {
@@ -1088,9 +1184,12 @@
         }
         if (player.x < e.x + e.w && player.x + player.w > e.x && player.y < e.y + e.h && player.y + player.h > e.y) {
           if (player.vy > 0 && player.y + player.h - player.vy <= e.y + 14) {
-            e.alive = false; player.vy = -8.5; coins += 30; updateHUD();
+            e.alive = false; player.vy = -8.5; coins += 30;
+            sfx.stomp();
+            spawnParticles(e.x + 16, e.y + 16, '#ef4444', 10);
+            updateHUD();
           } else {
-            if (player.isBig) { player.isBig = false; player.h = 42; e.alive = false; }
+            if (player.isBig) { player.isBig = false; player.h = 42; e.alive = false; sfx.stomp(); }
             else { playerDie("אויב פגע בך!"); return; }
           }
         }
@@ -1101,6 +1200,7 @@
       if (cameraX > levelWidth - canvas.width) cameraX = levelWidth - canvas.width;
 
       if (player.x >= flagPole.x) {
+        sfx.win();
         let baseReward = upgrades.ambulance ? 300 : 150;
         coins += baseReward;
         enqueueNewPatient();
@@ -1118,6 +1218,7 @@
     }
 
     function playerDie(reason) {
+      sfx.die();
       lives--; player.isBig = false; player.h = 42; updateHUD();
       if (lives <= 0) {
         lives = 3; currentLevel = 1;
@@ -1142,9 +1243,10 @@
       ctx.save();
       ctx.translate(-cameraX, 0);
 
+      // גבעות ועננים
       ctx.fillStyle = '#38a169';
       for (let hx = 100; hx < levelWidth; hx += 600) {
-        ctx.beginPath(); ctx.arc(hx, 350, 70, Math.PI, 0); ctx.fill();
+        ctx.beginPath(); ctx.arc(hx, 350, 75, Math.PI, 0); ctx.fill();
       }
       ctx.fillStyle = 'rgba(255,255,255,0.85)';
       for (let cx = 150; cx < levelWidth; cx += 450) {
@@ -1155,6 +1257,11 @@
         ctx.fillStyle = '#c84c0c'; ctx.fillRect(p.x, p.y, p.w, p.h);
         ctx.fillStyle = '#22c55e'; ctx.fillRect(p.x, p.y, p.w, 8);
         ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.strokeRect(p.x, p.y, p.w, p.h);
+      }
+
+      for (let mp of movingPlatforms) {
+        ctx.fillStyle = '#f59e0b'; ctx.fillRect(mp.x, mp.y, mp.w, mp.h);
+        ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.strokeRect(mp.x, mp.y, mp.w, mp.h);
       }
 
       for (let pipe of pipes) {
@@ -1181,6 +1288,13 @@
         }
       }
 
+      // מטבעות מרחפים
+      for (let fc of floatingCoins) {
+        if (fc.collected) continue;
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(fc.x, fc.y, fc.r, 0, Math.PI*2); ctx.fill();
+        ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2; ctx.stroke();
+      }
+
       for (let p of powerups) {
         if (!p.active) continue;
         ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(p.x + 14, p.y + 14, 14, Math.PI, 0); ctx.fill();
@@ -1196,23 +1310,39 @@
         ctx.fillStyle = '#000'; ctx.fillRect(e.x + 10, e.y + 10, 2, 4); ctx.fillRect(e.x + 20, e.y + 10, 2, 4);
       }
 
+      // חלקיקים
+      for (let pt of particles) {
+        ctx.fillStyle = pt.color;
+        ctx.fillRect(pt.x, pt.y, 5, 5);
+      }
+
       ctx.fillStyle = '#ffffff'; ctx.fillRect(flagPole.x, flagPole.y, 6, flagPole.h);
       ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.moveTo(flagPole.x + 6, flagPole.y + 10); ctx.lineTo(flagPole.x + 55, flagPole.y + 30); ctx.lineTo(flagPole.x + 6, flagPole.y + 50); ctx.fill();
 
       drawSimpleDog(ctx, petPos.x, petPos.y);
-      drawVet(ctx, player.x, player.y, player.w, player.h, player.facing);
+      drawVet(ctx, player.x, player.y, player.w, player.h, player.facing, player.walkFrame);
 
       ctx.restore();
     }
 
-    function drawVet(c, x, y, w, h, facing) {
+    function drawVet(c, x, y, w, h, facing, walkFrame) {
       c.save(); c.strokeStyle = '#000'; c.lineWidth = 2;
       let scaleY = h / 42;
       c.translate(x, y); c.scale(1, scaleY);
+
+      // אנימציית רגליים בהליכה
+      let legSwing = Math.sin(walkFrame) * 4;
+      c.fillStyle = '#1e293b';
+      c.fillRect(6 + legSwing, 32, 7, 10);
+      c.fillRect(17 - legSwing, 32, 7, 10);
+
+      // חלוק לבן
       c.fillStyle = '#ffffff'; c.fillRect(4, 16, 22, 16); c.strokeRect(4, 16, 22, 16);
-      c.fillStyle = '#1e293b'; c.fillRect(6, 32, 7, 10); c.fillRect(17, 32, 7, 10);
+      // ראש
       c.fillStyle = '#ffdbac'; c.beginPath(); c.arc(15, 9, 9, 0, Math.PI*2); c.fill(); c.stroke();
+      // כובע רפואי
       c.fillStyle = '#10b981'; c.fillRect(6, 0, 18, 5);
+      // עיניים
       let off = facing === 'right' ? 2 : -2;
       c.fillStyle = '#000'; c.beginPath(); c.arc(12+off, 8, 1.5, 0, Math.PI*2); c.arc(18+off, 8, 1.5, 0, Math.PI*2); c.fill();
       c.restore();
@@ -1235,17 +1365,17 @@
       cv.fillStyle = '#70c5ce'; cv.fillRect(0, 0, c.width, 175);
       cv.fillStyle = '#4CAF50'; cv.fillRect(0, 175, c.width, 55);
 
-      cv.fillStyle = '#ffffff'; cv.fillRect(220, 55, 280, 120);
-      cv.fillStyle = '#d32f2f'; cv.beginPath(); cv.moveTo(200, 55); cv.lineTo(360, 15); cv.lineTo(520, 55); cv.fill();
-      cv.fillStyle = '#5d4037'; cv.fillRect(335, 110, 50, 65);
+      cv.fillStyle = '#ffffff'; cv.fillRect(230, 55, 280, 120);
+      cv.fillStyle = '#d32f2f'; cv.beginPath(); cv.moveTo(210, 55); cv.lineTo(370, 15); cv.lineTo(530, 55); cv.fill();
+      cv.fillStyle = '#5d4037'; cv.fillRect(345, 110, 50, 65);
 
-      cv.fillStyle = '#eab308'; cv.fillRect(135, 125, 60, 50);
-      cv.fillStyle = '#000'; cv.font = 'bold 13px Rubik'; cv.fillText(`⚡ ${maxPower}`, 148, 155);
+      cv.fillStyle = '#eab308'; cv.fillRect(145, 125, 60, 50);
+      cv.fillStyle = '#000'; cv.font = 'bold 13px Rubik'; cv.fillText(`⚡ ${maxPower}`, 158, 155);
 
       if (upgrades.ambulance) {
-        cv.fillStyle = '#ffffff'; cv.fillRect(540, 120, 120, 55);
-        cv.fillStyle = '#ef4444'; cv.fillRect(540, 140, 120, 10);
-        cv.fillStyle = '#1e293b'; cv.beginPath(); cv.arc(570, 175, 11, 0, Math.PI*2); cv.arc(630, 175, 11, 0, Math.PI*2); cv.fill();
+        cv.fillStyle = '#ffffff'; cv.fillRect(550, 120, 120, 55);
+        cv.fillStyle = '#ef4444'; cv.fillRect(550, 140, 120, 10);
+        cv.fillStyle = '#1e293b'; cv.beginPath(); cv.arc(580, 175, 11, 0, Math.PI*2); cv.arc(640, 175, 11, 0, Math.PI*2); cv.fill();
       }
     }
 
@@ -1265,7 +1395,7 @@
       if (upgrades.xray) activeDevices.push('xray');
       if (upgrades.lab) activeDevices.push('lab');
 
-      [320, 540].forEach((slotX, index) => {
+      [330, 550].forEach((slotX, index) => {
         let dev = activeDevices[index];
         if (!dev) {
           cv.strokeStyle = 'rgba(255,255,255,0.6)'; cv.setLineDash([6, 6]);
