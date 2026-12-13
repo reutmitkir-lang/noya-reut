@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <title>Super Vet Bros - Interactive Clinic & Mini-Games</title>
+  <title>Super Vet Bros - Logic & Mario Edition</title>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; font-family: 'Rubik', sans-serif; }
@@ -39,7 +39,7 @@
     /* מסך מרפאה חצוי */
     .split-container { display: flex; gap: 20px; width: 100%; margin-top: 10px; }
     .split-card {
-      flex: 1; height: 210px; background: #1e293b; border: 3px solid #334155;
+      flex: 1; height: 200px; background: #1e293b; border: 3px solid #334155;
       border-radius: 16px; display: flex; flex-direction: column;
       justify-content: center; align-items: center; cursor: pointer;
       transition: 0.3s; padding: 20px; text-align: center;
@@ -47,33 +47,55 @@
     .split-card:hover { border-color: #38bdf8; transform: translateY(-5px); background: #24334d; }
     .split-card h2 { font-size: 22px; color: #38bdf8; margin-bottom: 8px; }
 
-    /* אזור חדר מיון וטיפול אקטיבי */
+    /* אזור חדר מיון ומשחקי חשיבה */
     .triage-box {
       background: #0f172a; border: 2px solid #f59e0b; border-radius: 14px;
-      padding: 18px; width: 100%; margin-top: 10px; text-align: center;
+      padding: 20px; width: 100%; margin-top: 10px; text-align: center;
     }
-    .treatment-stage {
-      background: #1e293b; border: 2px dashed #38bdf8; border-radius: 12px;
-      padding: 15px; margin: 12px auto; max-width: 500px;
+    .puzzle-card {
+      background: #1e293b; border: 2px solid #38bdf8; border-radius: 12px;
+      padding: 18px; margin: 12px auto; max-width: 650px; text-align: right;
     }
-    .action-target {
-      font-size: 55px; cursor: pointer; user-select: none;
-      display: inline-block; transition: transform 0.1s; margin: 10px;
-    }
-    .action-target:active { transform: scale(0.9); }
-    .progress-bar-bg {
-      width: 100%; height: 18px; background: #334155; border-radius: 9px; overflow: hidden; margin-top: 8px;
-    }
-    .progress-bar-fill {
-      height: 100%; width: 0%; background: #10b981; transition: width 0.2s;
+    .logic-rules {
+      background: #0f172a; padding: 12px; border-radius: 8px;
+      border-right: 4px solid #f59e0b; margin: 10px 0; font-size: 15px; line-height: 1.6;
     }
 
-    .triage-options { display: flex; gap: 10px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
-    .triage-btn {
-      background: #334155; color: white; border: 2px solid #94a3b8;
-      padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.2s;
+    /* רכיבי חידות חשיבה */
+    .syringe-controls { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 15px 0; }
+    .dose-btn {
+      background: #0284c7; color: white; border: none; padding: 10px 16px;
+      border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 15px;
     }
-    .triage-btn:hover { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+    .dose-btn:hover { background: #0369a1; }
+    .dose-btn.reset { background: #ef4444; }
+
+    .sequence-slots {
+      display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 15px 0;
+    }
+    .seq-slot {
+      background: #0f172a; border: 2px dashed #64748b; padding: 10px 14px;
+      border-radius: 8px; min-width: 120px; text-align: center; font-weight: bold; color: #38bdf8;
+    }
+    .seq-step-btn {
+      background: #334155; color: white; border: 2px solid #94a3b8;
+      padding: 10px 14px; border-radius: 8px; cursor: pointer; font-weight: bold;
+    }
+    .seq-step-btn:hover:not(:disabled) { border-color: #facc15; background: #475569; }
+    .seq-step-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .vitals-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 15px 0; text-align: center;
+    }
+    .vital-box { background: #0f172a; padding: 12px; border-radius: 10px; border: 2px solid #475569; }
+    .vital-box.ok { border-color: #10b981; }
+    .vital-val { font-size: 24px; font-weight: 900; margin: 5px 0; }
+
+    .submit-puzzle-btn {
+      background: #10b981; color: white; border: none; padding: 12px 26px;
+      border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px;
+    }
+    .submit-puzzle-btn:hover { background: #059669; }
 
     .view-header { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 12px; }
     .back-btn { background: #334155; color: white; border: none; padding: 8px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; }
@@ -94,7 +116,6 @@
     }
     .buy-btn:hover:not(:disabled) { background: #059669; }
     .buy-btn.sell-mode { background: #ef4444; }
-    .buy-btn.sell-mode:hover { background: #dc2626; }
     .buy-btn:disabled { background: #475569; cursor: not-allowed; }
     .controls-hint { margin-top: 10px; color: #cbd5e1; font-size: 14px; }
 
@@ -113,7 +134,7 @@
     .trivia-card {
       background: #0f172a; border-right: 4px solid #10b981;
       padding: 15px; border-radius: 8px; margin: 15px 0; text-align: right;
-      font-size: 16px; line-height: 1.5;
+      font-size: 15px; line-height: 1.5;
     }
 
     /* פאזל צינורות */
@@ -129,7 +150,6 @@
     .pipe-tile:hover { border-color: #facc15; }
     .pipe-tile svg { width: 65px; height: 65px; transition: transform 0.2s ease; }
 
-    /* קנבס משחק תפיסת כדורים */
     #catchCanvas {
       background: #0f172a; border: 3px solid #38bdf8; border-radius: 10px;
       margin: 12px auto; display: block; cursor: pointer;
@@ -165,9 +185,9 @@
       <div>מקום פנוי במרפאה: 📦 <span id="clinic-space">0</span> / <span id="clinic-max-space">2</span> עמדות</div>
     </div>
 
-    <!-- אזור טיפול אקטיבי וחידות -->
-    <div class="triage-box" id="triage-container">
-      <h3>🩺 חדר מיון וטיפול מעשי</h3>
+    <!-- אזור משחקי חשיבה לטיפול בחיות -->
+    <div class="triage-box">
+      <h3>🧠 חדר מיון ואתגרי חשיבה רפואיים</h3>
       <div id="triage-content"></div>
     </div>
 
@@ -206,7 +226,7 @@
     </div>
   </div>
 
-  <!-- מסך 4: פנים המרפאה (משחק תפיסת כדורים להשגת ציוד) -->
+  <!-- מסך 4: פנים המרפאה -->
   <div id="screen-clinic-inside" class="screen">
     <div class="view-header">
       <h2>🔬 פנים המרפאה (מקסימום 2 עמדות פעילות במקביל!)</h2>
@@ -235,7 +255,16 @@
     </div>
   </div>
 
-  <!-- מודאל 1: פאזל צינורות עם כפתור הגש -->
+  <!-- מודאל 1: הודעות שלב מריו (במקום alert שתוקע מקשים!) -->
+  <div class="modal-overlay" id="stage-modal">
+    <div class="modal-box">
+      <h2 id="stage-modal-title">הודעה</h2>
+      <p id="stage-modal-body" style="font-size: 17px; line-height: 1.5; margin: 15px 0;"></p>
+      <button class="nav-btn" onclick="closeStageModal()">המשך לשחק 🎮</button>
+    </div>
+  </div>
+
+  <!-- מודאל 2: פאזל צינורות -->
   <div class="modal-overlay" id="circuit-modal">
     <div class="modal-box">
       <h3>🔌 חיבור המעגל החשמלי</h3>
@@ -249,7 +278,7 @@
     </div>
   </div>
 
-  <!-- מודאל 2: משחק תפיסת 11 כדורים -->
+  <!-- מודאל 3: משחק תפיסת 11 כדורים -->
   <div class="modal-overlay" id="catch-modal">
     <div class="modal-box">
       <h3>🏀 אתגר הציוד הרפואי: תפסו 11 כדורים!</h3>
@@ -263,13 +292,13 @@
     </div>
   </div>
 
-  <!-- מודאל 3: תוצאת טיפול + טריוויה -->
+  <!-- מודאל 4: תוצאת טיפול + טריוויה -->
   <div class="modal-overlay" id="trivia-modal">
     <div class="modal-box">
       <h2 id="trivia-title">תוצאת הטיפול</h2>
       <p id="trivia-result-text" style="font-size: 18px; font-weight: bold;"></p>
       <div class="trivia-card">
-        <strong>💡 הידעת? עובדה מעולם הרפואה והטבע:</strong><br>
+        <strong>💡 עובדת העשרה מעולם הרפואה והטבע:</strong><br>
         <span id="trivia-fact-text"></span>
       </div>
       <button class="nav-btn" onclick="closeModal('trivia-modal')">המשך</button>
@@ -277,7 +306,7 @@
   </div>
 
   <script>
-    // --- 14 עובדות טריוויה רפואיות ---
+    // --- 14 עובדות הטריוויה שלכן ---
     const vetTriviaFacts = [
       "🐱 לחתולים יש טפרים נשלפים בכפות הקדמיות, אבל לא בכל החתולים גם בכפות האחוריות.",
       "🐴 לסוסים יש שרירי רגליים גדולים, אבל מעט מאוד שרירים בחלק התחתון של הרגל.",
@@ -301,7 +330,17 @@
       return fact;
     }
 
-    // --- משתני משחק ---
+    // --- ניהול מקשים נקי (מונע ריצה אוטומטית!) ---
+    let keys = {};
+    function resetKeys() {
+      keys = {};
+      player.vx = 0;
+    }
+    window.addEventListener('keydown', e => { keys[e.code] = true; });
+    window.addEventListener('keyup', e => { keys[e.code] = false; });
+    window.addEventListener('blur', resetKeys);
+
+    // --- משתני משחק ומרפאה ---
     let isGameRunning = true;
     let coins = 150;
     let currentLevel = 1;
@@ -316,57 +355,71 @@
       return (upgrades.bed ? 1 : 0) + (upgrades.xray ? 1 : 0) + (upgrades.lab ? 1 : 0);
     }
 
-    // --- מאגר מקרים רפואיים (טיפול אקטיבי + חידה) ---
-    const medicalCases = [
+    // --- 3 סוגי משחקי חשיבה לוגיים אמיתיים לחדר המיון ---
+    const logicPuzzlesPool = [
+      // סוג 1: חידת חישוב מינון מדויק (חשבון ולוגיקה)
       {
-        animalEmoji: "🐕",
-        symptom: "כלב שהצלת דרך על קוץ חד בכף הרגל ויש נפיחות.",
-        actionInstruction: "שלב 1 (טיפול מעשי): לחצו ברצף על כף הרגל הפצועה כדי לחטא ולהוציא את הקוץ!",
-        actionEmoji: "🐾",
-        clicksNeeded: 8,
-        riddleQuestion: "שלב 2 (חידת אבחון): מדוע לכלבים יש בלוטות זיעה בכפות הרגליים אך הם עדיין מתנשפים בפה פתוח?",
-        options: [
-          { text: "כי בלוטות הזיעה בכפות הרגליים לא מספיקות לקירור הגוף", correct: true },
-          { text: "כי אין להם בלוטות רוק", correct: false },
-          { text: "כי הפרווה מונעת מהם לנשום דרך האף", correct: false }
-        ],
-        reward: 180
+        type: "dosage",
+        title: "🧪 אתגר חשיבה 1: חישוב מינון תרופה מדויק",
+        story: "🐕 כלב במשקל <strong>14 ק״ג</strong> הגיע עם זיהום. הוראות הרופא: יש לתת <strong>2.5 מ״ל תרופה לכל ק״ג</strong> משקל גוף.",
+        rule: "הרכיבו את המנה המדויקת (לא טיפה יותר ולא טיפה פחות!) באמצעות המזרקים שעל השולחן.",
+        targetMl: 35,
+        syringes: [10, 4, 3], // 10+10+10+4+4-3 או 10+10+4+4+4+3
+        reward: 200
       },
+      // סוג 2: חידת סדר פעולות לוגי (הסקה לוגית)
       {
-        animalEmoji: "🐱",
-        symptom: "חתול רחוב הגיע עם חום גבוה (40.5) וצריך להוריד לו את החום לפני בדיקה.",
-        actionInstruction: "שלב 1 (טיפול מעשי): לחצו על הקומפרס הקר כדי להוריד את החום ל-38 מעלות!",
-        actionEmoji: "🧊",
-        clicksNeeded: 8,
-        riddleQuestion: "שלב 2 (חידת אבחון): מה מייחד את הטפרים (הציפורניים) של רוב החתולים בזמן הבדיקה?",
-        options: [
-          { text: "הם נשלפים החוצה ופנימה בכפות הקדמיות", correct: true },
-          { text: "הם נושרים ומתחלפים כל שבוע", correct: false },
-          { text: "אין להם טפרים בכפות הקדמיות כלל", correct: false }
+        type: "sequence",
+        title: "📋 אתגר חשיבה 2: סדר פעולות חירום",
+        story: "🐱 חתול הגיע לאחר שנשרט ברגלו. עליכם לבצע 4 פעולות טיפוליות בסדר הלוגי הנכון:",
+        rulesList: [
+          "1. אסור לחבוש את הפצע לפני שחיטאתם אותו.",
+          "2. חייבים להרגיע ולהרדים מקומית לפני שנוגעים בפצע או מחטאים.",
+          "3. מתן אנטיביוטיקה מתבצע רק בסוף הטיפול, לאחר החבישה."
         ],
-        reward: 170
+        steps: ["חיטוי הפצע", "מתן אנטיביוטיקה", "הרדמה מקומית", "חבישת הפצע"],
+        correctOrder: ["הרדמה מקומית", "חיטוי הפצע", "חבישת הפצע", "מתן אנטיביוטיקה"],
+        reward: 220
       },
+      // סוג 3: חידת איזון מדדים (מערכת משוואות/השפעות)
       {
-        animalEmoji: "🐰",
-        symptom: "ארנב שהצלת מתקשה ללעוס אוכל.",
-        actionInstruction: "שלב 1 (טיפול מעשי): לחצו על כלי הבדיקה כדי לבדוק ולשייף בעדינות את השיניים!",
-        actionEmoji: "🦷",
-        clicksNeeded: 8,
-        riddleQuestion: "שלב 2 (חידת אבחון): מדוע ארנבים זקוקים לשחיקה קבועה של השיניים שלהם?",
-        options: [
-          { text: "כי שיני הארנבים גדלות ברציפות לאורך כל חייהם", correct: true },
-          { text: "כי יש להם 4 קיבות שדורשות לעיסה כפולה", correct: false },
-          { text: "כי השיניים שלהם עשויות מסחוס רך", correct: false }
+        type: "vitals",
+        title: "💓 אתגר חשיבה 3: ייצוב מדדי חירום",
+        story: "🐰 ארנב הגיע במצב של לחץ וחום. עליכם להביא את כל 3 המדדים ליעד המדויק במקביל:",
+        initial: { temp: 41, pulse: 150, bp: 80 },
+        target:  { temp: 38, pulse: 120, bp: 100 },
+        tools: [
+          { name: "🧊 קומפרס קירור", dTemp: -2, dPulse: -10, dBp: 0 },
+          { name: "💧 עירוי נוזלים",  dTemp: 0,  dPulse: -10, dBp: +10 },
+          { name: "💊 תרופה מאזנת", dTemp: +1, dPulse: 0,   dBp: +10 }
         ],
-        reward: 190
+        reward: 240
+      },
+      // חידת חישוב נוספת לרמות הבאות
+      {
+        type: "dosage",
+        title: "🧪 אתגר חשיבה 4: הרכבת תמיסה מדויקת",
+        story: "🐕 גור כלבים במשקל <strong>9 ק״ג</strong> זקוק ל-<strong>3 מ״ל</strong> נוזל אלקטרוליטים לכל ק״ג.",
+        rule: "הגיעו לכמות המדויקת בעזרת כלי המדידה הזמינים (מותר גם לרוקן עם המזרק המפחית).",
+        targetMl: 27,
+        syringes: [8, 5, -2],
+        reward: 210
       }
     ];
 
-    // מתחילים עם מטופל ראשון מיד כדי שתוכלו לנסות!
-    let waitingPatients = [ { ...medicalCases[0], currentClicks: 0 } ];
+    let waitingPatients = [];
+    let currentPuzzleState = {};
+
+    function enqueueNewPatient() {
+      const template = logicPuzzlesPool[Math.floor(Math.random() * logicPuzzlesPool.length)];
+      waitingPatients.push(JSON.parse(JSON.stringify(template)));
+    }
+    // התחלה עם מטופל ראשון מיד
+    enqueueNewPatient();
 
     // --- ניווט ---
     function hideAllScreens() {
+      resetKeys();
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
     }
@@ -384,7 +437,7 @@
       document.getElementById('screen-clinic-hub').classList.add('active');
       document.getElementById('btn-clinic-tab').classList.add('active');
       updateClinicDashboard();
-      renderTriage();
+      renderLogicPuzzle();
     }
 
     function openClinicOutside() {
@@ -403,10 +456,230 @@
     }
 
     function closeModal(id) {
+      resetKeys();
       document.getElementById(id).classList.remove('active');
     }
 
-    // --- 1. פאזל צינורות מתוקן + כפתור "הגש" ---
+    function showStageModal(title, bodyText) {
+      isGameRunning = false;
+      resetKeys();
+      document.getElementById('stage-modal-title').innerText = title;
+      document.getElementById('stage-modal-body').innerText = bodyText;
+      document.getElementById('stage-modal').classList.add('active');
+    }
+
+    function closeStageModal() {
+      resetKeys();
+      document.getElementById('stage-modal').classList.remove('active');
+      if (document.getElementById('screen-game').classList.contains('active')) {
+        isGameRunning = true;
+      }
+    }
+
+    // --- רינדור והפעלת משחקי החשיבה בחדר המיון ---
+    function renderLogicPuzzle() {
+      const container = document.getElementById('triage-content');
+      container.innerHTML = '';
+
+      if (waitingPatients.length === 0) {
+        container.innerHTML = `<p>כל המטופלים טופלו! צאו למשימה במריו כדי להציל חיות נוספות.</p>`;
+        return;
+      }
+
+      const p = waitingPatients[0];
+
+      // 1. חידת מינון תרופה
+      if (p.type === "dosage") {
+        if (currentPuzzleState.currentMl === undefined) currentPuzzleState = { currentMl: 0 };
+
+        let btnsHtml = p.syringes.map(val => {
+          let label = val > 0 ? `+${val} מ״ל` : `${val} מ״ל`;
+          return `<button class="dose-btn" onclick="adjustDosage(${val})">💉 ${label}</button>`;
+        }).join('');
+
+        container.innerHTML = `
+          <div class="puzzle-card">
+            <h4 style="color:#38bdf8; margin-top:0;">${p.title} (מטופל 1 מתוך ${waitingPatients.length})</h4>
+            <p>${p.story}</p>
+            <div class="logic-rules">${p.rule}</div>
+            <div style="text-align:center; font-size:22px; font-weight:bold; margin:12px 0;">
+              כמות נוכחית במזרק: <span style="color:#facc15;">${currentPuzzleState.currentMl} מ״ל</span>
+            </div>
+            <div class="syringe-controls">
+              ${btnsHtml}
+              <button class="dose-btn reset" onclick="resetDosage()">רוקן מזרק (0)</button>
+            </div>
+            <div style="text-align:center;">
+              <button class="submit-puzzle-btn" onclick="checkDosageSolution()">הזרק וטפל בחיה ✔️</button>
+            </div>
+          </div>
+        `;
+      }
+
+      // 2. חידת סדר פעולות לוגי
+      else if (p.type === "sequence") {
+        if (!currentPuzzleState.selectedOrder) currentPuzzleState = { selectedOrder: [] };
+
+        let rulesHtml = p.rulesList.map(r => `<div>${r}</div>`).join('');
+        let slotsHtml = [0, 1, 2, 3].map(i => {
+          let val = currentPuzzleState.selectedOrder[i] || `שלב ${i + 1}`;
+          return `<div class="seq-slot">${val}</div>`;
+        }).join('');
+
+        let stepsHtml = p.steps.map(step => {
+          let used = currentPuzzleState.selectedOrder.includes(step);
+          return `<button class="seq-step-btn" ${used ? 'disabled' : ''} onclick="pickSequenceStep('${step}')">${step}</button>`;
+        }).join('');
+
+        container.innerHTML = `
+          <div class="puzzle-card">
+            <h4 style="color:#38bdf8; margin-top:0;">${p.title} (מטופל 1 מתוך ${waitingPatients.length})</h4>
+            <p>${p.story}</p>
+            <div class="logic-rules">${rulesHtml}</div>
+            <div class="sequence-slots">${slotsHtml}</div>
+            <div class="syringe-controls">${stepsHtml}</div>
+            <div style="text-align:center; display:flex; gap:10px; justify-content:center;">
+              <button class="dose-btn reset" onclick="resetSequence()">נקה סדר</button>
+              <button class="submit-puzzle-btn" onclick="checkSequenceSolution()">בצע טיפול לפי הסדר ✔️</button>
+            </div>
+          </div>
+        `;
+      }
+
+      // 3. חידת איזון מדדים
+      else if (p.type === "vitals") {
+        if (currentPuzzleState.temp === undefined) {
+          currentPuzzleState = { ...p.initial };
+        }
+
+        let toolsHtml = p.tools.map((t, idx) => `
+          <button class="dose-btn" onclick="applyVitalTool(${idx})">
+            ${t.name}<br>
+            <span style="font-size:11px; color:#e2e8f0;">
+              (חום ${t.dTemp >= 0 ? '+'+t.dTemp : t.dTemp}, דופק ${t.dPulse >= 0 ? '+'+t.dPulse : t.dPulse}, ל״ד ${t.dBp >= 0 ? '+'+t.dBp : t.dBp})
+            </span>
+          </button>
+        `).join('');
+
+        container.innerHTML = `
+          <div class="puzzle-card">
+            <h4 style="color:#38bdf8; margin-top:0;">${p.title} (מטופל 1 מתוך ${waitingPatients.length})</h4>
+            <p>${p.story}</p>
+            <div class="vitals-grid">
+              <div class="vital-box ${currentPuzzleState.temp === p.target.temp ? 'ok' : ''}">
+                <div>🌡️ חום גוף</div>
+                <div class="vital-val">${currentPuzzleState.temp}°</div>
+                <div style="font-size:12px; color:#94a3b8;">יעד: ${p.target.temp}°</div>
+              </div>
+              <div class="vital-box ${currentPuzzleState.pulse === p.target.pulse ? 'ok' : ''}">
+                <div>💓 דופק</div>
+                <div class="vital-val">${currentPuzzleState.pulse}</div>
+                <div style="font-size:12px; color:#94a3b8;">יעד: ${p.target.pulse}</div>
+              </div>
+              <div class="vital-box ${currentPuzzleState.bp === p.target.bp ? 'ok' : ''}">
+                <div>🩸 לחץ דם</div>
+                <div class="vital-val">${currentPuzzleState.bp}</div>
+                <div style="font-size:12px; color:#94a3b8;">יעד: ${p.target.bp}</div>
+              </div>
+            </div>
+            <div class="syringe-controls">${toolsHtml}</div>
+            <div style="text-align:center; display:flex; gap:10px; justify-content:center;">
+              <button class="dose-btn reset" onclick="resetVitals()">אפס מדדים</button>
+              <button class="submit-puzzle-btn" onclick="checkVitalsSolution()">בדוק ייצוב מטופל ✔️</button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // פעולות חידה 1 (מינון)
+    function adjustDosage(val) {
+      currentPuzzleState.currentMl = Math.max(0, currentPuzzleState.currentMl + val);
+      renderLogicPuzzle();
+    }
+    function resetDosage() {
+      currentPuzzleState.currentMl = 0;
+      renderLogicPuzzle();
+    }
+    function checkDosageSolution() {
+      const p = waitingPatients[0];
+      finishLogicPuzzle(currentPuzzleState.currentMl === p.targetMl, p.reward, `המינון הנדרש היה ${p.targetMl} מ״ל.`);
+    }
+
+    // פעולות חידה 2 (סדר פעולות)
+    function pickSequenceStep(step) {
+      if (currentPuzzleState.selectedOrder.length < 4) {
+        currentPuzzleState.selectedOrder.push(step);
+        renderLogicPuzzle();
+      }
+    }
+    function resetSequence() {
+      currentPuzzleState.selectedOrder = [];
+      renderLogicPuzzle();
+    }
+    function checkSequenceSolution() {
+      const p = waitingPatients[0];
+      if (currentPuzzleState.selectedOrder.length < 4) {
+        alert("יש לבחור את כל 4 השלבים לפני ההגשה!"); return;
+      }
+      const isCorrect = p.correctOrder.every((val, idx) => val === currentPuzzleState.selectedOrder[idx]);
+      finishLogicPuzzle(isCorrect, p.reward, "אחד השלבים הפר את הכללים הרפואיים. נסו שוב!");
+    }
+
+    // פעולות חידה 3 (מדדים)
+    function applyVitalTool(idx) {
+      const tool = waitingPatients[0].tools[idx];
+      currentPuzzleState.temp += tool.dTemp;
+      currentPuzzleState.pulse += tool.dPulse;
+      currentPuzzleState.bp += tool.dBp;
+      renderLogicPuzzle();
+    }
+    function resetVitals() {
+      currentPuzzleState = { ...waitingPatients[0].initial };
+      renderLogicPuzzle();
+    }
+    function checkVitalsSolution() {
+      const p = waitingPatients[0];
+      const isCorrect = (
+        currentPuzzleState.temp === p.target.temp &&
+        currentPuzzleState.pulse === p.target.pulse &&
+        currentPuzzleState.bp === p.target.bp
+      );
+      finishLogicPuzzle(isCorrect, p.reward, "המדדים עדיין לא תואמים בדיוק ליעד!");
+    }
+
+    function finishLogicPuzzle(isSuccess, reward, failHint) {
+      const titleEl = document.getElementById('trivia-title');
+      const resultEl = document.getElementById('trivia-result-text');
+      const factEl = document.getElementById('trivia-fact-text');
+
+      if (isSuccess) {
+        let bonus = (upgrades.bed ? 50 : 0) + (upgrades.xray ? 90 : 0) + (upgrades.lab ? 120 : 0);
+        let total = reward + bonus;
+        coins += total;
+        waitingPatients.shift();
+        currentPuzzleState = {};
+
+        titleEl.innerText = "🎉 פתרון מבריק! החיה החלימה!";
+        titleEl.style.color = "#10b981";
+        resultEl.innerText = `הרווחת $${total} (כולל בונוס ציוד המרפאה)!`;
+      } else {
+        let penalty = upgrades.lab ? 15 : 30;
+        coins = Math.max(0, coins - penalty);
+        titleEl.innerText = "❌ לא מדויק הפעם...";
+        titleEl.style.color = "#ef4444";
+        resultEl.innerText = `${failHint} הפסדת $${penalty} על ציוד.`;
+      }
+
+      factEl.innerText = getNextTrivia();
+      document.getElementById('trivia-modal').classList.add('active');
+
+      updateHUD();
+      updateClinicDashboard();
+      renderLogicPuzzle();
+    }
+
+    // --- פאזל צינורות + כפתור הגש ---
     let pendingCircuitUpgrade = null;
     let puzzleTiles = [];
 
@@ -417,20 +690,16 @@
       pendingCircuitUpgrade = { type, cost };
       document.getElementById('circuit-feedback').innerText = '';
 
-      // לוח 3x3 ברור וקל להבנה:
-      // שורה 1: [0] התחלה (ימין-למטה) | [1] הסחה | [2] הסחה
-      // שורה 2: [3] ישר (אנכי)         | [4] פינה (למעלה-ימין) | [5] פינה (שמאל-למטה)
-      // שורה 3: [6] הסחה               | [7] הסחה               | [8] יעד (למעלה-ימין)
       puzzleTiles = [
-        { shape: 'corner',   rot: 1, label: '⚡ התחלה' }, // זווית נכונה: 0 (ימין ולמטה)
+        { shape: 'corner',   rot: 1, label: '⚡ התחלה' },
         { shape: 'straight', rot: 0, label: '' },
         { shape: 'corner',   rot: 2, label: '' },
-        { shape: 'straight', rot: 0, label: '' },          // זווית נכונה: 1 או 3 (אנכי)
-        { shape: 'corner',   rot: 1, label: '' },          // זווית נכונה: 3 (למעלה וימין)
-        { shape: 'corner',   rot: 0, label: '' },          // זווית נכונה: 2 (שמאל ולמטה)
+        { shape: 'straight', rot: 0, label: '' },
+        { shape: 'corner',   rot: 1, label: '' },
+        { shape: 'corner',   rot: 0, label: '' },
         { shape: 'straight', rot: 1, label: '' },
         { shape: 'corner',   rot: 0, label: '' },
-        { shape: 'corner',   rot: 1, label: '🔌 יעד' }    // זווית נכונה: 3 (למעלה וימין)
+        { shape: 'corner',   rot: 1, label: '🔌 יעד' }
       ];
       renderPuzzleGrid();
       document.getElementById('circuit-modal').classList.add('active');
@@ -449,8 +718,6 @@
           renderPuzzleGrid();
         };
 
-        // shape 'straight': 0=אופקי (שמאל-ימין), 1=אנכי (למעלה-למטה)
-        // shape 'corner': 0=ימין+למטה, 1=שמאל+למטה, 2=שמאל+למעלה, 3=ימין+למעלה
         let svgPath = tile.shape === 'straight'
           ? `<line x1="0" y1="30" x2="60" y2="30" stroke="#38bdf8" stroke-width="10" stroke-linecap="round"/>`
           : `<path d="M 60 30 L 30 30 L 30 60" fill="none" stroke="#38bdf8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -463,26 +730,21 @@
       });
     }
 
-    // פונקציית הגשה ובדיקת מסלול זרימה אמיתי!
     function submitCircuitPuzzle() {
-      // בדיקת חיבורים רציפים מתא 0 לתא 8
-      // כל תא מחזיר אילו כיוונים פתוחים בו: [למעלה, ימין, למטה, שמאל]
       function getOpenings(tile) {
         if (tile.shape === 'straight') {
           return (tile.rot % 2 === 0) ? [false, true, false, true] : [true, false, true, false];
         } else {
-          // corner base (rot=0): ימין ולמטה
           const dirs = [
-            [false, true, true, false], // 0: ימין, למטה
-            [false, false, true, true], // 1: למטה, שמאל
-            [true, false, false, true], // 2: שמאל, למעלה
-            [true, true, false, false]  // 3: למעלה, ימין
+            [false, true, true, false],
+            [false, false, true, true],
+            [true, false, false, true],
+            [true, true, false, false]
           ];
           return dirs[tile.rot];
         }
       }
 
-      // חיפוש מסלול מתא 0 לתא 8 (BFS)
       let visited = new Set([0]);
       let queue = [0];
       let reachedEnd = false;
@@ -495,22 +757,18 @@
         let c = curr % 3;
         let open = getOpenings(puzzleTiles[curr]);
 
-        // למעלה (0)
         if (open[0] && r > 0) {
           let next = (r - 1) * 3 + c;
           if (!visited.has(next) && getOpenings(puzzleTiles[next])[2]) { visited.add(next); queue.push(next); }
         }
-        // ימין (1)
         if (open[1] && c < 2) {
           let next = r * 3 + (c + 1);
           if (!visited.has(next) && getOpenings(puzzleTiles[next])[3]) { visited.add(next); queue.push(next); }
         }
-        // למטה (2)
         if (open[2] && r < 2) {
           let next = (r + 1) * 3 + c;
           if (!visited.has(next) && getOpenings(puzzleTiles[next])[0]) { visited.add(next); queue.push(next); }
         }
-        // שמאל (3)
         if (open[3] && c > 0) {
           let next = r * 3 + (c - 1);
           if (!visited.has(next) && getOpenings(puzzleTiles[next])[1]) { visited.add(next); queue.push(next); }
@@ -530,15 +788,13 @@
           alert("המעגל חובר בהצלחה! 🚑 אמבולנס החילוץ מוכן לפעולה.");
         }
         pendingCircuitUpgrade = null;
-        updateHUD();
-        updateClinicDashboard();
-        drawOutsideCanvas();
+        updateHUD(); updateClinicDashboard(); drawOutsideCanvas();
       } else {
         document.getElementById('circuit-feedback').innerText = "❌ המעגל עדיין לא מחובר! ודאו שיש קו רציף מהסוללה ליעד.";
       }
     }
 
-    // --- 2. משחק תפיסת 11 כדורים להשגת ציוד ---
+    // --- משחק תפיסת 11 כדורים ---
     let catchAnimId = null;
     let pendingCatchUpgrade = null;
     let catchScore = 0;
@@ -550,7 +806,6 @@
 
     function toggleClinicEquipment(type, cost, powerReq) {
       if (upgrades[type]) {
-        // מכירה ופינוי מקום
         let refund = Math.floor(cost / 2);
         coins += refund;
         usedPower -= powerReq;
@@ -564,17 +819,13 @@
       if (usedPower + powerReq > maxPower) { alert(`אין מספיק חשמל! דרוש ${powerReq} ⚡. שדרגו קודם את הגנרטור.`); return; }
       if (getUsedSpace() + 1 > maxSpace) { alert(`אין מקום פנוי במרפאה! (מקסימום ${maxSpace} עמדות). פרקו קודם מכשיר קיים.`); return; }
 
-      // התחלת משחק תפיסת 11 כדורים!
       pendingCatchUpgrade = { type, cost, powerReq };
       startCatchGame();
     }
 
     function startCatchGame() {
-      catchScore = 0;
-      catchMisses = 0;
-      basketX = 170;
-      fallingBalls = [];
-      ballSpawnTimer = 0;
+      resetKeys();
+      catchScore = 0; catchMisses = 0; basketX = 170; fallingBalls = []; ballSpawnTimer = 0;
       document.getElementById('catch-score').innerText = '0';
       document.getElementById('catch-misses').innerText = '0';
       document.getElementById('catch-modal').classList.add('active');
@@ -591,6 +842,7 @@
     }
 
     function stopCatchGame() {
+      resetKeys();
       if (catchAnimId) cancelAnimationFrame(catchAnimId);
       catchAnimId = null;
       closeModal('catch-modal');
@@ -601,35 +853,22 @@
       const cCtx = cCanvas.getContext('2d');
       cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
 
-      // תזוזת סל עם מקלדת בנוסף לעכבר
       if (keys['ArrowRight'] || keys['KeyD']) basketX += 6;
       if (keys['ArrowLeft'] || keys['KeyA']) basketX -= 6;
       if (basketX < 0) basketX = 0;
       if (basketX > cCanvas.width - basketW) basketX = cCanvas.width - basketW;
 
-      // יצירת כדורים נופלים
       ballSpawnTimer++;
       if (ballSpawnTimer > 42) {
         ballSpawnTimer = 0;
-        fallingBalls.push({
-          x: 20 + Math.random() * (cCanvas.width - 40),
-          y: -15,
-          r: 13,
-          vy: 3.2 + Math.random() * 1.5
-        });
+        fallingBalls.push({ x: 20 + Math.random() * (cCanvas.width - 40), y: -15, r: 13, vy: 3.2 + Math.random() * 1.4 });
       }
 
-      // ציור הסל הרפואי
       cCtx.fillStyle = '#38bdf8';
       cCtx.fillRect(basketX, 265, basketW, 20);
-      cCtx.strokeStyle = '#ffffff';
-      cCtx.lineWidth = 2;
-      cCtx.strokeRect(basketX, 265, basketW, 20);
-      cCtx.fillStyle = '#0f172a';
-      cCtx.font = 'bold 12px Rubik';
-      cCtx.fillText('סל ציוד', basketX + 20, 279);
+      cCtx.strokeStyle = '#ffffff'; cCtx.lineWidth = 2; cCtx.strokeRect(basketX, 265, basketW, 20);
+      cCtx.fillStyle = '#0f172a'; cCtx.font = 'bold 12px Rubik'; cCtx.fillText('סל ציוד', basketX + 20, 279);
 
-      // עדכון וציור כדורים
       for (let i = fallingBalls.length - 1; i >= 0; i--) {
         let b = fallingBalls[i];
         b.y += b.vy;
@@ -638,7 +877,6 @@
         cCtx.beginPath(); cCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2); cCtx.fill();
         cCtx.strokeStyle = '#000'; cCtx.stroke();
 
-        // בדיקת תפיסה בסל
         if (b.y + b.r >= 265 && b.y - b.r <= 285 && b.x >= basketX && b.x <= basketX + basketW) {
           fallingBalls.splice(i, 1);
           catchScore++;
@@ -656,7 +894,6 @@
           continue;
         }
 
-        // בדיקת פגיעה ברצפה
         if (b.y + b.r >= cCanvas.height) {
           fallingBalls.splice(i, 1);
           catchMisses++;
@@ -664,7 +901,7 @@
 
           if (catchMisses >= 3) {
             stopCatchGame();
-            alert("פסילה! ❌ 3 כדורים נפלו לרצפה. נסו שוב כדי לרכוש את המוצר!");
+            alert("פסילה! ❌ 3 כדורים נפלו לרצפה. נסו שוב!");
             return;
           }
         }
@@ -692,7 +929,6 @@
       });
     }
 
-    // --- 3. טיפול מעשי בחיה + חידה רפואית ---
     function updateClinicDashboard() {
       document.getElementById('clinic-money').innerText = coins;
       document.getElementById('clinic-power').innerText = usedPower;
@@ -701,87 +937,7 @@
       document.getElementById('clinic-max-space').innerText = maxSpace;
     }
 
-    function renderTriage() {
-      const container = document.getElementById('triage-content');
-      container.innerHTML = '';
-
-      if (waitingPatients.length === 0) {
-        container.innerHTML = `<p>אין חיות שממתינות לטיפול כרגע. צאו למשימה כדי להציל חיות!</p>`;
-        return;
-      }
-
-      let patient = waitingPatients[0];
-      let progressPct = Math.min(100, Math.round((patient.currentClicks / patient.clicksNeeded) * 100));
-
-      // שלב א: טיפול מעשי (לחיצות טיפול על החיה)
-      if (patient.currentClicks < patient.clicksNeeded) {
-        container.innerHTML = `
-          <p><strong>מטופל ממתין (${waitingPatients.length} בתור):</strong> ${patient.symptom}</p>
-          <div class="treatment-stage">
-            <p style="color: #38bdf8; font-weight: bold;">${patient.actionInstruction}</p>
-            <div class="action-target" onclick="performTreatmentStep()">${patient.animalEmoji} ${patient.actionEmoji}</div>
-            <p style="font-size: 13px; color: #cbd5e1;">התקדמות הטיפול: ${patient.currentClicks} / ${patient.clicksNeeded}</p>
-            <div class="progress-bar-bg">
-              <div class="progress-bar-fill" style="width: ${progressPct}%;"></div>
-            </div>
-          </div>
-        `;
-      } else {
-        // שלב ב: חידת אבחון רפואית לאחר השלמת הטיפול המעשי!
-        let optionsHtml = '';
-        patient.options.forEach((opt, idx) => {
-          optionsHtml += `<button class="triage-btn" onclick="submitRiddleAnswer(${idx})">${opt.text}</button>`;
-        });
-
-        container.innerHTML = `
-          <p style="color: #10b981; font-weight: bold;">✔️ הטיפול המעשי הושלם! כעת פתרו את החידה הרפואית:</p>
-          <p style="font-size: 17px; margin: 10px 0;"><strong>${patient.riddleQuestion}</strong></p>
-          <div class="triage-options">${optionsHtml}</div>
-        `;
-      }
-    }
-
-    function performTreatmentStep() {
-      if (waitingPatients.length === 0) return;
-      waitingPatients[0].currentClicks++;
-      renderTriage();
-    }
-
-    function submitRiddleAnswer(optionIdx) {
-      let patient = waitingPatients[0];
-      let chosen = patient.options[optionIdx];
-
-      const titleEl = document.getElementById('trivia-title');
-      const resultEl = document.getElementById('trivia-result-text');
-      const factEl = document.getElementById('trivia-fact-text');
-
-      if (chosen.correct) {
-        let bonus = (upgrades.bed ? 50 : 0) + (upgrades.xray ? 90 : 0) + (upgrades.lab ? 120 : 0);
-        let total = patient.reward + bonus;
-        coins += total;
-        waitingPatients.shift();
-
-        titleEl.innerText = "🎉 כל הכבוד! הטיפול והאבחון הצליחו!";
-        titleEl.style.color = "#10b981";
-        resultEl.innerText = `החיה החלימה והרווחת $${total} (כולל בונוס ציוד המרפאה)!`;
-      } else {
-        let penalty = upgrades.lab ? 15 : 35;
-        coins = Math.max(0, coins - penalty);
-
-        titleEl.innerText = "⚠️ תשובה שגויה בחידה...";
-        titleEl.style.color = "#ef4444";
-        resultEl.innerText = `הפסדת $${penalty} על ציוד. נסו לענות שוב על החידה!`;
-      }
-
-      factEl.innerText = getNextTrivia();
-      document.getElementById('trivia-modal').classList.add('active');
-
-      updateHUD();
-      updateClinicDashboard();
-      renderTriage();
-    }
-
-    // --- מנוע משחק מריו ---
+    // --- מנוע משחק מריו (ללא באג הריצה האוטומטית) ---
     const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
 
@@ -798,6 +954,7 @@
     let petPos = { x: 3080, y: 305 };
 
     function buildMarioLevel(lvl) {
+      resetKeys(); // איפוס מוחלט של המקשים בתחילת כל שלב!
       levelWidth = 3000 + (lvl - 1) * 400;
       platforms = []; blocks = []; pipes = []; enemies = []; powerups = [];
 
@@ -841,18 +998,15 @@
       flagPole = { x: levelWidth - 240, y: 130, h: 220 };
       petPos = { x: levelWidth - 150, y: 305 };
       player.x = 60; player.y = 250; player.vx = 0; player.vy = 0;
+      cameraX = 0;
     }
-
-    const keys = {};
-    window.addEventListener('keydown', e => keys[e.code] = true);
-    window.addEventListener('keyup', e => keys[e.code] = false);
 
     function updateGame() {
       if (!isGameRunning) return;
 
       if (keys['ArrowRight'] || keys['KeyD']) { player.vx = player.speed; player.facing = 'right'; }
       else if (keys['ArrowLeft'] || keys['KeyA']) { player.vx = -player.speed; player.facing = 'left'; }
-      else { player.vx *= 0.82; }
+      else { player.vx = 0; }
 
       if ((keys['Space'] || keys['ArrowUp'] || keys['KeyW']) && player.isGrounded) {
         player.vy = player.jumpPower;
@@ -921,7 +1075,10 @@
         }
       }
 
-      if (player.y > canvas.height + 50) playerDie("נפלת לבור!");
+      if (player.y > canvas.height + 50) {
+        playerDie("נפלת לבור!");
+        return;
+      }
 
       for (let e of enemies) {
         if (!e.alive) continue;
@@ -934,7 +1091,7 @@
             e.alive = false; player.vy = -8.5; coins += 30; updateHUD();
           } else {
             if (player.isBig) { player.isBig = false; player.h = 42; e.alive = false; }
-            else playerDie("אויב פגע בך!");
+            else { playerDie("אויב פגע בך!"); return; }
           }
         }
       }
@@ -946,25 +1103,31 @@
       if (player.x >= flagPole.x) {
         let baseReward = upgrades.ambulance ? 300 : 150;
         coins += baseReward;
-        let template = medicalCases[Math.floor(Math.random() * medicalCases.length)];
-        waitingPatients.push({ ...template, currentClicks: 0 });
+        enqueueNewPatient();
 
-        alert(`הגעת לדגל והצלת חיה! 🚩🐶\nקיבלת $${baseReward}!\nהחיה הועברה לחדר המיון לטיפול מעשי.`);
+        let completedLvl = currentLevel;
         currentLevel++;
         buildMarioLevel(currentLevel);
         updateHUD();
+
+        showStageModal(
+          `🚩 כל הכבוד! סיימת את שלב 1-${completedLvl}!`,
+          `הצלת חיה וקיבלת $${baseReward}!\nהחיה הועברה לחדר המיון במרפאה לפתרון אתגר חשיבה.`
+        );
       }
     }
 
     function playerDie(reason) {
       lives--; player.isBig = false; player.h = 42; updateHUD();
       if (lives <= 0) {
-        alert(`משחק נגמר! ❌ ${reason}\nמתחילים מחדש.`);
         lives = 3; currentLevel = 1;
+        buildMarioLevel(currentLevel);
+        updateHUD();
+        showStageModal("❌ משחק נגמר!", `${reason}\nנגמרו החיים – מתחילים מחדש משלב 1-1.`);
       } else {
-        alert(`פסילה! ⚠️ ${reason}`);
+        buildMarioLevel(currentLevel);
+        showStageModal("⚠️ פסילה!", `${reason}\nנשארו לך ${lives} חיים. נסו שוב את השלב!`);
       }
-      buildMarioLevel(currentLevel);
     }
 
     function updateHUD() {
